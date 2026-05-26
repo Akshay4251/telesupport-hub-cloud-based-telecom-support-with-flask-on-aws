@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Service Request – TeleSupport Hub{% endblock %}
+{% block content %}
+
+<div class="dashboard-wrapper animate-in">
+  <div style="text-align: center; margin-bottom: 5rem;">
+    <h1 style="font-size: 2.5rem; font-weight: 900; letter-spacing: -0.04em; color: var(--slate-900);">Global Support Matrix</h1>
+    <p style="color: var(--slate-500); font-weight: 500;">Select the primary operational category for your support request.</p>
+  </div>
+
+  <div class="category-grid">
+    <a href="{{ url_for('raise_ticket') }}" class="card-premium animate-in delay-1" style="text-decoration: none; display: flex; flex-direction: column; gap: 1rem;">
+      <div class="feature-icon-wrapper" style="margin-bottom: 1rem;"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+      <h3 style="color: var(--slate-900); font-weight: 800;">Billing & Financials</h3>
+      <p style="color: var(--slate-500); font-size: 0.875rem;">Discrepancies in invoicing, global payments, or contract renewals.</p>
+      <div style="margin-top: auto; color: var(--primary); font-weight: 700; font-size: 0.8125rem;">SELECT CATEGORY <i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a href="{{ url_for('raise_ticket') }}" class="card-premium animate-in delay-1" style="text-decoration: none; display: flex; flex-direction: column; gap: 1rem;">
+      <div class="feature-icon-wrapper" style="margin-bottom: 1rem;"><i class="fa-solid fa-microchip"></i></div>
+      <h3 style="color: var(--slate-900); font-weight: 800;">Technical Infrastructure</h3>
+      <p style="color: var(--slate-500); font-size: 0.875rem;">Core network connectivity, throughput degradation, or hardware failure.</p>
+      <div style="margin-top: auto; color: var(--primary); font-weight: 700; font-size: 0.8125rem;">SELECT CATEGORY <i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a href="{{ url_for('raise_ticket') }}" class="card-premium animate-in delay-2" style="text-decoration: none; display: flex; flex-direction: column; gap: 1rem;">
+      <div class="feature-icon-wrapper" style="margin-bottom: 1rem;"><i class="fa-solid fa-sim-card"></i></div>
+      <h3 style="color: var(--slate-900); font-weight: 800;">Deployment & Roaming</h3>
+      <p style="color: var(--slate-500); font-size: 0.875rem;">Provisioning new endpoints or configuring international transit parameters.</p>
+      <div style="margin-top: auto; color: var(--primary); font-weight: 700; font-size: 0.8125rem;">SELECT CATEGORY <i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a href="{{ url_for('raise_ticket') }}" class="card-premium animate-in delay-2" style="text-decoration: none; display: flex; flex-direction: column; gap: 1rem;">
+      <div class="feature-icon-wrapper" style="margin-bottom: 1rem;"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3 style="color: var(--slate-900); font-weight: 800;">Account & Security</h3>
+      <p style="color: var(--slate-500); font-size: 0.875rem;">Access control, security audits, or changes to authorized personnel.</p>
+      <div style="margin-top: auto; color: var(--primary); font-weight: 700; font-size: 0.8125rem;">SELECT CATEGORY <i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a href="{{ url_for('raise_ticket') }}" class="card-premium animate-in delay-3" style="text-decoration: none; display: flex; flex-direction: column; gap: 1rem;">
+      <div class="feature-icon-wrapper" style="margin-bottom: 1rem;"><i class="fa-solid fa-circle-nodes"></i></div>
+      <h3 style="color: var(--slate-900); font-weight: 800;">General Inquiry</h3>
+      <p style="color: var(--slate-500); font-size: 0.875rem;">Strategic planning, new service availability, or general partnership queries.</p>
+      <div style="margin-top: auto; color: var(--primary); font-weight: 700; font-size: 0.8125rem;">SELECT CATEGORY <i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a href="{{ url_for('buy_service') }}" class="card-premium animate-in delay-3" style="text-decoration: none; display: flex; flex-direction: column; gap: 1rem; border-color: var(--primary); background: var(--primary-light);">
+      <div class="feature-icon-wrapper" style="margin-bottom: 1rem; background: var(--primary); color: #fff;"><i class="fa-solid fa-plus"></i></div>
+      <h3 style="color: var(--slate-900); font-weight: 800;">Scale Service Capacity</h3>
+      <p style="color: var(--slate-600); font-size: 0.875rem;">Instantly upgrade your global data limits or provision new service tiers.</p>
+      <div style="margin-top: auto; color: var(--primary); font-weight: 700; font-size: 0.8125rem;">EXPLORE SOLUTIONS <i class="fa-solid fa-cart-shopping"></i></div>
+    </a>
+  </div>
+
+  <div style="text-align: center; margin-top: 5rem;">
+    <a href="{{ url_for('customer_dashboard') }}" class="btn-outline"><i class="fa-solid fa-chevron-left"></i> Back to Mission Control</a>
+  </div>
+</div>
+
+{% endblock %}

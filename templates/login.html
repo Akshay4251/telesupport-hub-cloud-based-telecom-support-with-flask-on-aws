@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Customer Sign In – TeleSupport Hub{% endblock %}
+{% block content %}
+
+<div class="auth-page animate-in">
+  <div class="auth-card animate-in delay-1">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <div style="width: 64px; height: 64px; background: var(--primary-light); color: var(--primary); border-radius: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 8px 16px var(--primary-glow);"><i class="fa-solid fa-lock"></i></div>
+      <h2 style="font-size: 1.75rem; font-weight: 900; letter-spacing: -0.04em; color: var(--slate-900);">Customer Sign In</h2>
+      <p style="color: var(--slate-500); font-weight: 500; margin-top: 0.5rem;">Access your enterprise support dashboard.</p>
+    </div>
+    
+    <form class="auth-form" method="POST">
+      <div class="form-group">
+        <label for="email">Authorized Email</label>
+        <input type="email" id="email" name="email" placeholder="name@company.com" required autocomplete="email"/>
+      </div>
+      <div class="form-group">
+        <label for="password">Security Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password"/>
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">Authenticate Session <i class="fa-solid fa-shield-halved"></i></button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+      <p style="font-size: 0.875rem; color: var(--slate-500);">New to TeleSupport? <a href="{{ url_for('register') }}" style="font-weight: 700;">Create Enterprise Account</a></p>
+      <p style="font-size: 0.875rem; color: var(--slate-500); margin-top: 0.5rem;"><a href="{{ url_for('home') }}" style="color: var(--slate-400);"><i class="fa-solid fa-arrow-left"></i> Back to Global Site</a></p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

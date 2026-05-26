@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Scale Infrastructure – TeleSupport Hub{% endblock %}
+{% block content %}
+
+<div class="dashboard-wrapper animate-in">
+  <div style="text-align: center; margin-bottom: 5rem;">
+    <h1 style="font-size: 2.5rem; font-weight: 900; letter-spacing: -0.04em; color: var(--slate-900);">Global Infrastructure Tiers</h1>
+    <p style="color: var(--slate-500); font-weight: 500;">Scale your service capacity with enterprise-grade deployment plans.</p>
+  </div>
+
+  <form method="POST">
+    <div class="plans-grid" style="margin-top: 2rem;">
+      <label class="plan-card">
+        <input type="radio" name="service_name" value="Basic Plan - ₹199/month" required/>
+        <div class="plan-inner animate-in delay-1" style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 3rem; text-align: left; transition: all 0.3s ease; box-shadow: var(--shadow-premium);">
+          <div style="font-size: 0.75rem; font-weight: 800; color: var(--slate-400); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Entry Level</div>
+          <div class="plan-name" style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--slate-900);">Standard Ops</div>
+          <div class="plan-price" style="font-size: 2rem; font-weight: 900; color: var(--primary);">₹199<span style="font-size: 0.875rem; color: var(--slate-400); font-weight: 500;">/mo</span></div>
+          <ul style="list-style: none; padding: 0; font-size: 0.875rem; color: var(--slate-600); display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem;">
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> 10GB High-Speed Transit</li>
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> 12/5 Technical Support</li>
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> Standard Dashboard</li>
+          </ul>
+        </div>
+      </label>
+
+      <label class="plan-card">
+        <input type="radio" name="service_name" value="Standard Plan - ₹399/month"/>
+        <div class="plan-inner animate-in delay-1" style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 3rem; text-align: left; transition: all 0.3s ease; box-shadow: var(--shadow-premium);">
+          <div style="font-size: 0.75rem; font-weight: 800; color: var(--slate-400); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Mid-Tier</div>
+          <div class="plan-name" style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--slate-900);">Business Transit</div>
+          <div class="plan-price" style="font-size: 2rem; font-weight: 900; color: var(--primary);">₹399<span style="font-size: 0.875rem; color: var(--slate-400); font-weight: 500;">/mo</span></div>
+          <ul style="list-style: none; padding: 0; font-size: 0.875rem; color: var(--slate-600); display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem;">
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> 50GB Priority Data</li>
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> 24/7 Response Desk</li>
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> Dedicated Analytics</li>
+          </ul>
+        </div>
+      </label>
+
+      <label class="plan-card">
+        <input type="radio" name="service_name" value="Premium Plan - ₹699/month"/>
+        <div class="plan-inner animate-in delay-2" style="background: #fff; border: 2px solid var(--primary); border-radius: var(--radius-lg); padding: 3rem; text-align: left; transition: all 0.3s ease; box-shadow: 0 20px 40px var(--primary-glow); position: relative;">
+          <div style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff; font-size: 0.75rem; font-weight: 900; padding: 0.35rem 0.85rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 4px 12px var(--primary-glow);">Strategic Selection</div>
+          <div style="font-size: 0.75rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Corporate Choice</div>
+          <div class="plan-name" style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--slate-900);">Enterprise Scale</div>
+          <div class="plan-price" style="font-size: 2rem; font-weight: 900; color: var(--primary);">₹699<span style="font-size: 0.875rem; color: var(--slate-400); font-weight: 500;">/mo</span></div>
+          <ul style="list-style: none; padding: 0; font-size: 0.875rem; color: var(--slate-600); display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem;">
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> 200GB Global Throughput</li>
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> 15min SLA Response</li>
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> Dedicated Engineer</li>
+          </ul>
+        </div>
+      </label>
+
+      <label class="plan-card">
+        <input type="radio" name="service_name" value="Enterprise Plan - ₹1299/month"/>
+        <div class="plan-inner animate-in delay-2" style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 3rem; text-align: left; transition: all 0.3s ease; box-shadow: var(--shadow-premium);">
+          <div style="font-size: 0.75rem; font-weight: 800; color: var(--slate-400); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Unlimited</div>
+          <div class="plan-name" style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--slate-900);">Global Strategic</div>
+          <div class="plan-price" style="font-size: 2rem; font-weight: 900; color: var(--primary);">₹1299<span style="font-size: 0.875rem; color: var(--slate-400); font-weight: 500;">/mo</span></div>
+          <ul style="list-style: none; padding: 0; font-size: 0.875rem; color: var(--slate-600); display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem;">
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> Unlimited Global Transit</li>
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> Multi-Region Support</li>
+            <li><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> Executive Account Dir.</li>
+          </ul>
+        </div>
+      </label>
+    </div>
+
+    <div style="text-align: center; margin-top: 5rem; display: flex; justify-content: center; gap: 1.5rem;">
+      <a href="{{ url_for('customer_dashboard') }}" class="btn-outline">Cancel Deployment</a>
+      <button type="submit" class="btn-primary">Provision Tier <i class="fa-solid fa-circle-nodes"></i></button>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

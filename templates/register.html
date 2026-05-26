@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Create Enterprise Account – TeleSupport Hub{% endblock %}
+{% block content %}
+
+<div class="auth-page animate-in">
+  <div class="auth-card animate-in delay-1" style="max-width: 600px;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <div style="width: 64px; height: 64px; background: var(--primary-light); color: var(--primary); border-radius: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 8px 16px var(--primary-glow);"><i class="fa-solid fa-user-plus"></i></div>
+      <h2 style="font-size: 1.75rem; font-weight: 900; letter-spacing: -0.04em; color: var(--slate-900);">Enterprise Onboarding</h2>
+      <p style="color: var(--slate-500); font-weight: 500; margin-top: 0.5rem;">Deploy your support infrastructure in minutes.</p>
+    </div>
+    
+    <form class="auth-form" method="POST">
+      <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <div class="form-group">
+          <label for="name">Legal Entity Name</label>
+          <input type="text" id="name" name="name" placeholder="Acme Corp" required/>
+        </div>
+        <div class="form-group">
+          <label for="mobile">Primary Line</label>
+          <input type="text" id="mobile" name="mobile" placeholder="+1 (XXX) XXX-XXXX" required/>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Corporate Email Address</label>
+        <input type="email" id="email" name="email" placeholder="admin@acme.com" required/>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Create Security Password</label>
+        <input type="password" id="password" name="password" placeholder="Complex requirements apply" required/>
+      </div>
+      
+      <div class="form-group">
+        <label for="address">Registered Service Address</label>
+        <textarea id="address" name="address" rows="3" placeholder="Global HQ address..." required style="resize: none;"></textarea>
+      </div>
+      
+      <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">Complete Global Registration <i class="fa-solid fa-rocket"></i></button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+      <p style="font-size: 0.875rem; color: var(--slate-500);">Already have an account? <a href="{{ url_for('login') }}" style="font-weight: 700;">Secure Sign In</a></p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

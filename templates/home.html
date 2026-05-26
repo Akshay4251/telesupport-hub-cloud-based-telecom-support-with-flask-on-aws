@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}TeleSupport Hub | The Premium Support Operating System{% endblock %}
+{% block content %}
+
+<section class="hero animate-in">
+  <div class="hero-badge animate-in delay-1">
+    <i class="fa-solid fa-sparkles"></i> The Industry Standard in Telecom Support
+  </div>
+  <h1 class="hero-title animate-in delay-1">
+    Mission-Critical Support<br/>
+    <span class="gradient-text">At Global Scale</span>
+  </h1>
+  <p class="hero-sub animate-in delay-2">
+    TeleSupport Hub provides the world's leading telecom enterprises with the infrastructure to deliver exceptional customer experiences, powered by advanced cloud architecture.
+  </p>
+  <div class="hero-cta animate-in delay-2">
+    <a href="{{ url_for('register') }}" class="btn-primary">Start Your Free Trial <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="{{ url_for('login') }}" class="btn-outline">Schedule Demo</a>
+  </div>
+
+  <div class="hero-visual animate-in delay-3">
+    <div class="stat-card-premium">
+      <div class="stat-header">
+        <span class="stat-label">Network Uptime</span>
+        <div class="stat-icon-box" style="background: #ecfdf5; color: #10b981;"><i class="fa-solid fa-chart-line"></i></div>
+      </div>
+      <div class="stat-value-large">99.99<span style="font-size: 1.5rem; color: var(--slate-400);">%</span></div>
+      <div style="font-size: 0.8125rem; font-weight: 700; color: #10b981;"><i class="fa-solid fa-caret-up"></i> 0.05% vs last month</div>
+    </div>
+    <div class="stat-card-premium" style="transform: translateY(-20px); border-color: var(--primary);">
+      <div class="stat-header">
+        <span class="stat-label">Active Tickets</span>
+        <div class="stat-icon-box" style="background: var(--primary-light); color: var(--primary);"><i class="fa-solid fa-ticket-simple"></i></div>
+      </div>
+      <div class="stat-value-large">1.2<span style="font-size: 1.5rem; color: var(--slate-400);">k</span></div>
+      <div style="font-size: 0.8125rem; font-weight: 700; color: var(--slate-500);">Real-time concurrent users</div>
+    </div>
+    <div class="stat-card-premium">
+      <div class="stat-header">
+        <span class="stat-label">Avg Response</span>
+        <div class="stat-icon-box" style="background: #fff1f2; color: #f43f5e;"><i class="fa-solid fa-bolt-lightning"></i></div>
+      </div>
+      <div class="stat-value-large">12<span style="font-size: 1.5rem; color: var(--slate-400);">ms</span></div>
+      <div style="font-size: 0.8125rem; font-weight: 700; color: #f43f5e;"><i class="fa-solid fa-caret-down"></i> 2ms improvement</div>
+    </div>
+  </div>
+</section>
+
+<section class="container animate-in delay-3" style="padding: 10rem 2rem;">
+  <div style="text-align: center; margin-bottom: 5rem;">
+    <h2 style="font-size: 2.5rem; font-weight: 900; letter-spacing: -0.03em;">Built for the Modern Enterprise</h2>
+    <p style="color: var(--slate-500); font-weight: 500;">Sophisticated tools designed to handle the complexity of global telecommunications.</p>
+  </div>
+  
+  <div class="features-grid">
+    <div class="card-premium">
+      <div class="feature-icon-wrapper"><i class="fa-solid fa-microchip"></i></div>
+      <h3>Elastic Cloud Infrastructure</h3>
+      <p>Scale dynamically based on regional demand. Our AWS EC2-driven architecture ensures zero latency even during massive traffic spikes.</p>
+    </div>
+    <div class="card-premium">
+      <div class="feature-icon-wrapper"><i class="fa-solid fa-fingerprint"></i></div>
+      <h3>Zero-Trust Security</h3>
+      <p>Enterprise-grade security is baked into every layer. Utilize IAM roles and managed encryption to keep your customer data ironclad.</p>
+    </div>
+    <div class="card-premium">
+      <div class="feature-icon-wrapper"><i class="fa-solid fa-gears"></i></div>
+      <h3>Automated Workflows</h3>
+      <p>Streamline support with intelligent ticket routing and automated status management, reducing agent overhead by up to 40%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container animate-in delay-3" style="margin-bottom: 8rem;">
+  <div class="card-premium" style="background: var(--slate-900); color: #fff; text-align: center; padding: 5rem;">
+    <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem;">Ready to upgrade your support?</h2>
+    <p style="color: var(--slate-400); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">Join the world's most innovative telecom companies using TeleSupport Hub to drive customer loyalty.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+      <a href="{{ url_for('register') }}" class="btn-primary" style="background: #fff; color: var(--slate-900);">Create Free Account</a>
+      <a href="{{ url_for('agent_login') }}" class="btn-outline" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.2);">Agent Portal</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer animate-in delay-3">
+  <div class="footer-logo">📡 TeleSupport <span class="brand-accent">Hub</span></div>
+  <p class="footer-copy">© 2024 TeleSupport Hub Inc. All rights reserved. High-performance support infrastructure.</p>
+</footer>
+
+{% endblock %}

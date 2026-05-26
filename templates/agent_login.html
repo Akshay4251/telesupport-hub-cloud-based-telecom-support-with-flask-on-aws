@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Agent Authentication – TeleSupport Hub{% endblock %}
+{% block content %}
+
+<div class="auth-page animate-in">
+  <div class="auth-card animate-in delay-1" style="border-top: 4px solid var(--slate-900);">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <div style="width: 64px; height: 64px; background: var(--slate-900); color: #fff; border-radius: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 8px 16px rgba(15, 23, 42, 0.2);"><i class="fa-solid fa-user-gear"></i></div>
+      <h2 style="font-size: 1.75rem; font-weight: 900; letter-spacing: -0.04em; color: var(--slate-900);">Agent Access</h2>
+      <p style="color: var(--slate-500); font-weight: 500; margin-top: 0.5rem;">Internal Operations Terminal</p>
+    </div>
+    
+    <form class="auth-form" method="POST">
+      <div class="form-group">
+        <label for="email">Internal ID</label>
+        <input type="email" id="email" name="email" placeholder="agent@telesupport.com" required/>
+      </div>
+      <div class="form-group">
+        <label for="password">Security Key</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required/>
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem; background: var(--slate-900);">Authenticate Agent <i class="fa-solid fa-shield-check"></i></button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+      <p style="font-size: 0.75rem; color: var(--slate-400); line-height: 1.4;">Access restricted to authorized personnel only. This terminal is monitored for security and audit purposes.</p>
+      <code style="display: inline-block; margin-top: 1rem; background: var(--bg-subtle); padding: 0.5rem 1rem; border-radius: 8px; color: var(--slate-500); font-size: 0.75rem; font-weight: 700;">Agent@123 (DEMO_MODE)</code>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

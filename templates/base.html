@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}TeleSupport Hub{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────── -->
+<div class="nav-wrapper">
+  <nav class="navbar animate-in">
+    <a href="{{ url_for('home') }}" class="nav-brand">
+      <i class="fa-solid fa-satellite-dish brand-icon"></i> TeleSupport <span class="brand-accent">Hub</span>
+    </a>
+    <div class="nav-links">
+      {% if session.get('customer_id') %}
+        <a href="{{ url_for('customer_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('choose_category') }}">Services</a>
+        <a href="{{ url_for('logout') }}" class="btn-nav">Logout</a>
+      {% elif session.get('agent') %}
+        <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+        <a href="{{ url_for('view_tickets') }}">Tickets</a>
+        <a href="{{ url_for('logout') }}" class="btn-nav">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Customer Login</a>
+        <a href="{{ url_for('agent_login') }}">Agent Login</a>
+        <a href="{{ url_for('register') }}" class="btn-nav">Get Started</a>
+      {% endif %}
+    </div>
+  </nav>
+</div>
+
+<!-- ── Flash Messages ──────────────────────────────────────── -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">
+          {% if category == 'success' %}
+            <i class="fa-solid fa-circle-check"></i>
+          {% elif category == 'danger' %}
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          {% else %}
+            <i class="fa-solid fa-circle-info"></i>
+          {% endif %}
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ── Page Content ───────────────────────────────────────── -->
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="footer">
+  <p>© 2024 TeleSupport Hub — Powered by Flask &amp; AWS</p>
+</footer>
+</body>
+</html>

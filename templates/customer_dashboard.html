@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Enterprise Dashboard – TeleSupport Hub{% endblock %}
+{% block content %}
+
+<div class="dashboard-wrapper">
+  <div class="dashboard-header animate-in">
+    <div>
+      <h1 style="font-size: 2rem; font-weight: 900; letter-spacing: -0.04em; color: var(--slate-900);">Welcome, {{ customer.name }}</h1>
+      <p style="color: var(--slate-500); font-weight: 500;">Manage your global enterprise services and support resources.</p>
+    </div>
+    <div class="header-actions">
+      <a href="{{ url_for('choose_category') }}" class="btn-primary"><i class="fa-solid fa-plus"></i> New Support Request</a>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <!-- Account Information -->
+    <div class="dash-card-premium animate-in delay-1" style="background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-premium); padding: 2rem;">
+      <div class="dash-card-header" style="margin-bottom: 2rem;">
+        <h3 style="font-weight: 800; letter-spacing: -0.02em;"><i class="fa-solid fa-circle-user" style="color: var(--primary);"></i> Entity Profile</h3>
+      </div>
+      <div class="table-wrapper" style="border: none; box-shadow: none;">
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <td style="font-weight: 800; color: var(--slate-500); width: 40%; font-size: 0.75rem; text-transform: uppercase;">Primary Entity</td>
+              <td style="font-weight: 700;">{{ customer.name }}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 800; color: var(--slate-500); font-size: 0.75rem; text-transform: uppercase;">Authorized Email</td>
+              <td style="color: var(--primary); font-weight: 600;">{{ customer.email }}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 800; color: var(--slate-500); font-size: 0.75rem; text-transform: uppercase;">Direct Line</td>
+              <td style="font-weight: 700;">{{ customer.mobile }}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 800; color: var(--slate-500); font-size: 0.75rem; text-transform: uppercase;">Registered Address</td>
+              <td style="color: var(--slate-600);">{{ customer.address }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Rapid Access -->
+    <div class="dash-card-premium animate-in delay-1" style="background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-premium); padding: 2rem;">
+      <div class="dash-card-header" style="margin-bottom: 2rem;">
+        <h3 style="font-weight: 800; letter-spacing: -0.02em;"><i class="fa-solid fa-bolt-lightning" style="color: var(--primary);"></i> Rapid Access</h3>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <a href="{{ url_for('buy_service') }}" class="btn-outline" style="flex-direction: column; height: 120px; gap: 0.5rem; justify-content: center; border-radius: var(--radius);">
+          <i class="fa-solid fa-cart-plus" style="font-size: 1.5rem; color: var(--primary);"></i>
+          <span style="font-size: 0.875rem;">Scale Services</span>
+        </a>
+        <a href="{{ url_for('choose_category') }}" class="btn-outline" style="flex-direction: column; height: 120px; gap: 0.5rem; justify-content: center; border-radius: var(--radius);">
+          <i class="fa-solid fa-headset" style="font-size: 1.5rem; color: var(--primary);"></i>
+          <span style="font-size: 0.875rem;">Open Ticket</span>
+        </a>
+        <a href="#" class="btn-outline" style="flex-direction: column; height: 120px; gap: 0.5rem; justify-content: center; border-radius: var(--radius); opacity: 0.5; cursor: not-allowed;">
+          <i class="fa-solid fa-file-invoice-dollar" style="font-size: 1.5rem;"></i>
+          <span style="font-size: 0.875rem;">Global Billing</span>
+        </a>
+        <a href="{{ url_for('logout') }}" class="btn-outline" style="flex-direction: column; height: 120px; gap: 0.5rem; justify-content: center; border-radius: var(--radius); border-color: #fecaca; color: var(--danger);">
+          <i class="fa-solid fa-power-off" style="font-size: 1.5rem;"></i>
+          <span style="font-size: 0.875rem;">Terminate Session</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Active Infrastructure -->
+    <div class="dash-card-premium full-width animate-in delay-2" style="background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-premium); padding: 2rem;">
+      <div class="dash-card-header" style="margin-bottom: 2rem;">
+        <h3 style="font-weight: 800; letter-spacing: -0.02em;"><i class="fa-solid fa-server" style="color: var(--primary);"></i> Active Infrastructure & Services</h3>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Service Configuration</th>
+              <th>Deployment Date</th>
+              <th>Health Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in purchases %}
+            <tr>
+              <td style="font-weight: 700; color: var(--slate-900);">{{ p.service_name }}</td>
+              <td style="color: var(--slate-500);">{{ p.purchase_date.strftime('%d %b %Y, %I:%M %p') }}</td>
+              <td><span class="badge-premium" style="background: #ecfdf5; color: #10b981;"><i class="fa-solid fa-circle-check"></i> Active</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="empty-state">No active services detected.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Support Operations History -->
+    <div class="dash-card-premium full-width animate-in delay-2" style="background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-premium); padding: 2rem;">
+      <div class="dash-card-header" style="margin-bottom: 2rem;">
+        <h3 style="font-weight: 800; letter-spacing: -0.02em;"><i class="fa-solid fa-ticket-simple" style="color: var(--primary);"></i> Support Operations History</h3>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Incident Summary</th>
+              <th>Priority</th>
+              <th>Deployment Status</th>
+              <th>Date Raised</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in tickets %}
+            <tr>
+              <td><span style="font-family: monospace; font-weight: 700; color: var(--slate-400);">#{{ t.id }}</span></td>
+              <td style="font-weight: 600; color: var(--slate-800);">{{ t.description[:80] }}{% if t.description|length > 80 %}...{% endif %}</td>
+              <td><span class="badge-premium badge-{{ t.priority|lower }}">{{ t.priority }}</span></td>
+              <td><span class="badge-premium" style="background: var(--bg-subtle); color: var(--slate-600); border: 1px solid var(--border);">{{ t.status }}</span></td>
+              <td style="font-size: 0.8125rem; color: var(--slate-500);">{{ t.date_raised.strftime('%d %b %Y') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="empty-state">No incident history available.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

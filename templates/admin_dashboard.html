@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Operations Center – TeleSupport Hub{% endblock %}
+{% block content %}
+
+<div class="dashboard-wrapper">
+  <div class="dashboard-header animate-in">
+    <div>
+      <h1 style="font-size: 2rem; font-weight: 900; letter-spacing: -0.04em; color: var(--slate-900);">Operations Center</h1>
+      <p style="color: var(--slate-500); font-weight: 500;">Real-time intelligence across global support infrastructure.</p>
+    </div>
+    <div class="header-actions">
+      <a href="{{ url_for('view_tickets') }}" class="btn-primary"><i class="fa-solid fa-list-check"></i> Manage Support Queue</a>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card-premium animate-in delay-1">
+      <div class="stat-header">
+        <span class="stat-label">Total Enterprise Customers</span>
+        <div class="stat-icon-box" style="background: var(--primary-light); color: var(--primary);"><i class="fa-solid fa-users"></i></div>
+      </div>
+      <div class="stat-value-large">{{ total_customers }}</div>
+      <div style="font-size: 0.8125rem; font-weight: 600; color: var(--slate-400);">Verified global accounts</div>
+    </div>
+    <div class="stat-card-premium animate-in delay-1">
+      <div class="stat-header">
+        <span class="stat-label">Total Tickets Processed</span>
+        <div class="stat-icon-box" style="background: var(--primary-light); color: var(--primary);"><i class="fa-solid fa-ticket"></i></div>
+      </div>
+      <div class="stat-value-large">{{ total_tickets }}</div>
+      <div style="font-size: 0.8125rem; font-weight: 600; color: var(--slate-400);">Lifetime volume</div>
+    </div>
+    <div class="stat-card-premium animate-in delay-2" style="border-left: 4px solid var(--danger);">
+      <div class="stat-header">
+        <span class="stat-label">Critical Open Tickets</span>
+        <div class="stat-icon-box" style="background: #fff1f2; color: var(--danger);"><i class="fa-solid fa-envelope-open"></i></div>
+      </div>
+      <div class="stat-value-large" style="color: var(--danger);">{{ open_tickets }}</div>
+      <div style="font-size: 0.8125rem; font-weight: 700; color: var(--danger);">Requires immediate attention</div>
+    </div>
+    <div class="stat-card-premium animate-in delay-2">
+      <div class="stat-header">
+        <span class="stat-label">Active Service Subscriptions</span>
+        <div class="stat-icon-box" style="background: #ecfdf5; color: var(--success);"><i class="fa-solid fa-cart-shopping"></i></div>
+      </div>
+      <div class="stat-value-large" style="color: var(--success);">{{ total_purchases }}</div>
+      <div style="font-size: 0.8125rem; font-weight: 600; color: var(--slate-400);">Current billing cycle</div>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="dash-card-premium animate-in delay-3" style="background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-premium); padding: 2rem;">
+      <div class="dash-card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h3 style="font-weight: 800; letter-spacing: -0.02em;">Recent Ticket Activity</h3>
+        <a href="{{ url_for('view_tickets') }}" class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8125rem;">View Queue</a>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer Entity</th>
+              <th>Priority</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ticket in recent_tickets %}
+            <tr>
+              <td><span style="font-family: monospace; font-weight: 700; color: var(--slate-400);">#{{ ticket.id }}</span></td>
+              <td style="font-weight: 700;">{{ ticket.customer_name }}</td>
+              <td><span class="badge-premium badge-{{ ticket.priority|lower }}"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> {{ ticket.priority }}</span></td>
+              <td><span class="badge-premium badge-status-{{ ticket.status|lower|replace(' ', '-') }}" style="background: var(--bg-subtle); color: var(--slate-600); border: 1px solid var(--border);">{{ ticket.status }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="empty-state">No active tickets found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="dash-card-premium animate-in delay-3" style="background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-premium); padding: 2rem;">
+      <div class="dash-card-header" style="margin-bottom: 2rem;">
+        <h3 style="font-weight: 800; letter-spacing: -0.02em;">New Enterprise Registrations</h3>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Entity Name</th>
+              <th>Primary Email</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in recent_customers %}
+            <tr>
+              <td>
+                <div style="font-weight: 700;">{{ user.name }}</div>
+                <div style="font-size: 0.75rem; color: var(--slate-400);">{{ user.mobile }}</div>
+              </td>
+              <td style="color: var(--primary); font-weight: 500;">{{ user.email }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2" class="empty-state">No recent activity.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

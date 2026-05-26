@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Support Queue Operations – TeleSupport Hub{% endblock %}
+{% block content %}
+
+<div class="dashboard-wrapper animate-in">
+  <div class="dashboard-header animate-in">
+    <div>
+      <h1 style="font-size: 2rem; font-weight: 900; letter-spacing: -0.04em; color: var(--slate-900);">Support Queue Operations</h1>
+      <p style="color: var(--slate-500); font-weight: 500;">Manage and resolve multi-region enterprise incidents.</p>
+    </div>
+    <div class="header-actions">
+      <a href="{{ url_for('admin_dashboard') }}" class="btn-outline"><i class="fa-solid fa-gauge-high"></i> Operations Command</a>
+    </div>
+  </div>
+
+  <div class="table-wrapper animate-in delay-1">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>UID</th>
+          <th>Entity Information</th>
+          <th>Incident Parameters</th>
+          <th>Service Tier</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Operations</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tickets %}
+        <tr>
+          <td><span style="font-family: monospace; font-weight: 700; color: var(--slate-400);">#{{ t.id }}</span></td>
+          <td>
+            <div style="font-weight: 800; color: var(--slate-900);">{{ t.customer_name }}</div>
+            <div style="font-size: 0.75rem; color: var(--primary); font-weight: 600;">{{ t.customer_email }}</div>
+            <div style="font-size: 0.75rem; color: var(--slate-400);">{{ t.mobile }}</div>
+          </td>
+          <td>
+            <div style="max-width: 320px; font-size: 0.875rem; line-height: 1.5; color: var(--slate-700); font-weight: 500;">{{ t.description }}</div>
+            <div style="font-size: 0.7rem; color: var(--slate-400); margin-top: 0.75rem; display: flex; align-items: center; gap: 0.4rem;"><i class="fa-regular fa-clock"></i> DEPLOYED: {{ t.date_raised.strftime('%d %b %Y, %I:%M %p') }}</div>
+          </td>
+          <td><span style="font-size: 0.75rem; font-weight: 800; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.05em;">{{ t.plan_type }}</span></td>
+          <td><span class="badge-premium badge-{{ t.priority|lower }}">{{ t.priority }}</span></td>
+          <td><span class="badge-premium" style="background: var(--bg-subtle); color: var(--slate-600); border: 1px solid var(--border);">{{ t.status }}</span></td>
+          <td>
+            <form action="{{ url_for('update_ticket', ticket_id=t.id) }}" method="POST" style="display: flex; gap: 0.5rem; align-items: center;">
+              <select name="status" class="form-group" style="padding: 0.4rem; font-size: 0.75rem; font-weight: 700; width: 120px; margin-bottom: 0;">
+                <option value="Open" {% if t.status == 'Open' %}selected{% endif %}>OPEN</option>
+                <option value="In Progress" {% if t.status == 'In Progress' %}selected{% endif %}>IN PROGRESS</option>
+                <option value="Resolved" {% if t.status == 'Resolved' %}selected{% endif %}>RESOLVED</option>
+                <option value="Closed" {% if t.status == 'Closed' %}selected{% endif %}>CLOSED</option>
+              </select>
+              <button type="submit" class="btn-primary" style="padding: 0.5rem; border-radius: 8px; box-shadow: none;"><i class="fa-solid fa-floppy-disk"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="empty-state">No active incidents detected in the global queue.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
